@@ -1,6 +1,8 @@
 # Send-to-Agent
 
-Highlight text on any page, right-click, and send it to ChatGPT, Claude, a **specific labeled agent tab**, or your own API key (answer streams into a sidebar on the page).
+Highlight text on any page and press **⌥⇧S** (or right-click) to send it to ChatGPT, Claude, a **specific labeled agent tab**, or your own API key (the answer streams into a sidebar on the page).
+
+![Highlight text, press ⌥⇧S, pick a target once, and the text waits in the prompt box for your instructions](docs/demo.gif)
 
 Manifest V3, vanilla JavaScript, no build step and no dependencies.
 
