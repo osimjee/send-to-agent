@@ -45,22 +45,33 @@ const AGENT_PATTERNS = Object.values(AGENTS).flatMap((a) => a.patterns);
 const SELECTORS = {
   chatgpt: {
     composer: {
-      primary: ['#prompt-textarea'],
-      fallback: ['div.ProseMirror[contenteditable="true"]', '[contenteditable="true"][role="textbox"]', 'textarea'],
+      // Dec 2026 redesign: a plain <textarea name="prompt">. #prompt-textarea is the older ProseMirror box.
+      primary: ['textarea[name="prompt"]', '#prompt-textarea'],
+      fallback: [
+        'textarea[aria-label*="ChatGPT" i]',
+        'div.ProseMirror[contenteditable="true"]',
+        '[contenteditable="true"][role="textbox"]',
+        'textarea',
+      ],
     },
     send: {
-      primary: ['button[data-testid="send-button"]', '#composer-submit-button'],
-      fallback: ['button[aria-label="Send prompt"]', 'button[aria-label="Send"]', 'form button[type="submit"]'],
+      primary: [
+        'form button[type="submit"][aria-label="Send message"]',
+        'button[data-testid="send-button"]',
+        '#composer-submit-button',
+      ],
+      // No bare `form button[type="submit"]`: the redesigned page has several submit buttons.
+      fallback: ['button[aria-label="Send message"]', 'button[aria-label="Send prompt"]', 'button[aria-label="Send"]'],
     },
     stop: ['button[data-testid="stop-button"]', 'button[aria-label*="Stop" i]'],
   },
   claude: {
     composer: {
-      primary: ['div.ProseMirror[contenteditable="true"]'],
+      primary: ['div.ProseMirror[contenteditable="true"]', '[data-testid="chat-input"][contenteditable="true"]'],
       fallback: ['[contenteditable="true"][role="textbox"]', '[contenteditable="true"]', 'textarea'],
     },
     send: {
-      primary: ['button[aria-label="Send message"]'],
+      primary: ['button[aria-label="Send message"]', 'button[data-testid="chat-input-send"]'],
       fallback: ['button[aria-label="Send"]', 'button[aria-label*="Send" i]', 'form button[type="submit"]'],
     },
     stop: ['button[aria-label*="Stop" i]'],
